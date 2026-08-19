@@ -1,9 +1,9 @@
 package com.silentroom.sdk.repository
 
-import com.silentroom.sdk.api.SilentRoomApi
+import com.silentroom.sdk.api.RestApi
 import com.silentroom.sdk.model.*
 
-class UserRepository(private val api: SilentRoomApi) {
+class UserRepository(private val api: RestApi) {
 
     suspend fun signUp(username: String, displayName: String, email: String, password: String): User =
         api.signUp(CreateUserRequest(username, displayName, email, password))

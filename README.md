@@ -35,7 +35,7 @@ src/
 ### Koin Setup
 ```kotlin
 startKoin {
-    modules(silentRoomSdkModule("https://your-api-url.com"))
+    modules(apiModule("https://your-api-url.com"))
 }
 ```
 

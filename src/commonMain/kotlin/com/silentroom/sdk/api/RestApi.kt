@@ -9,7 +9,7 @@ import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
 import kotlinx.serialization.json.Json
 
-class SilentRoomApi(
+class RestApi(
     private val baseUrl: String,
     private val httpClient: HttpClient = HttpClient {
         install(ContentNegotiation) {

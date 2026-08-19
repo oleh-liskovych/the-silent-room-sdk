@@ -1,9 +1,9 @@
 package com.silentroom.sdk.repository
 
-import com.silentroom.sdk.api.SilentRoomApi
+import com.silentroom.sdk.api.RestApi
 import com.silentroom.sdk.model.*
 
-class ContactRepository(private val api: SilentRoomApi) {
+class ContactRepository(private val api: RestApi) {
 
     suspend fun getContacts(): List<Contact> = api.getContacts()
 
