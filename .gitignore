@@ -1,16 +1,21 @@
 # Gradle
 .gradle/
 build/
-!gradle-wrapper.jar
+# The wrapper is versioned on purpose — it pins the Gradle version for every clone and CI run.
+!gradle/wrapper/gradle-wrapper.jar
+
+# Kotlin
+.kotlin/
+*.class
+
+# NOTE: kotlin-js-store/yarn.lock is intentionally NOT ignored. It pins every transitive npm
+# dependency the Kotlin/JS build resolves, and the web app consumes that build output.
 
 # IDE
 .idea/
 *.iml
 *.iws
 .DS_Store
-
-# Kotlin
-*.class
 
 # Local
 local.properties
