@@ -99,6 +99,6 @@ data class InviteRequest(
 )
 
 @Serializable
-data class InvitationResponse(
+data class RespondInvitationRequest(
     val accept: Boolean
 )

@@ -1,6 +1,8 @@
 package com.silentroom.sdk.core
 
 import io.ktor.client.HttpClient
+import io.ktor.client.HttpClientConfig
+import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.HttpResponseValidator
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.ResponseException
@@ -41,8 +43,18 @@ internal val jsonFormat: Json = Json {
 internal fun createHttpClient(
     config: ClientConfig,
     tokenProvider: () -> String?,
-    onUnauthorized: () -> Unit = {}
-): HttpClient = HttpClient {
+    onUnauthorized: () -> Unit = {},
+    engine: HttpClientEngine? = null
+): HttpClient {
+    val setUp: HttpClientConfig<*>.() -> Unit = { configure(config, tokenProvider, onUnauthorized) }
+    return if (engine == null) HttpClient(setUp) else HttpClient(engine, setUp)
+}
+
+private fun HttpClientConfig<*>.configure(
+    config: ClientConfig,
+    tokenProvider: () -> String?,
+    onUnauthorized: () -> Unit
+) {
     expectSuccess = true
 
     install(ContentNegotiation) {
