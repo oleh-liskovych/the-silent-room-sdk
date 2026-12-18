@@ -1,14 +1,33 @@
 package com.silentroom.sdk.api
 
-import com.silentroom.sdk.model.*
-import io.ktor.client.*
-import io.ktor.client.call.*
-import io.ktor.client.plugins.contentnegotiation.*
-import io.ktor.client.request.*
-import io.ktor.http.*
-import io.ktor.serialization.kotlinx.json.*
+import com.silentroom.sdk.model.Contact
+import com.silentroom.sdk.model.CreateUserRequest
+import com.silentroom.sdk.model.InvitationResponse
+import com.silentroom.sdk.model.InviteRequest
+import com.silentroom.sdk.model.LoginRequest
+import com.silentroom.sdk.model.MessagePage
+import com.silentroom.sdk.model.Room
+import com.silentroom.sdk.model.TokenResponse
+import com.silentroom.sdk.model.UpdateUserRequest
+import com.silentroom.sdk.model.User
+import io.ktor.client.HttpClient
+import io.ktor.client.call.body
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.HttpRequestBuilder
+import io.ktor.client.request.delete
+import io.ktor.client.request.get
+import io.ktor.client.request.header
+import io.ktor.client.request.parameter
+import io.ktor.client.request.post
+import io.ktor.client.request.put
+import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
+import io.ktor.http.contentType
+import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
+@Suppress("TooManyFunctions") // flat REST client: one function per endpoint by design
 class SilentRoomApi(
     private val baseUrl: String,
     private val httpClient: HttpClient = HttpClient {

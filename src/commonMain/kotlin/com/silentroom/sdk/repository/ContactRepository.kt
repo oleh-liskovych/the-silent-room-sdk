@@ -1,7 +1,9 @@
 package com.silentroom.sdk.repository
 
 import com.silentroom.sdk.api.SilentRoomApi
-import com.silentroom.sdk.model.*
+import com.silentroom.sdk.model.Contact
+import com.silentroom.sdk.model.InvitationResponse
+import com.silentroom.sdk.model.InviteRequest
 
 class ContactRepository(private val api: SilentRoomApi) {
 

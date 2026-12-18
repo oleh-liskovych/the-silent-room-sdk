@@ -1,7 +1,8 @@
 package com.silentroom.sdk.repository
 
 import com.silentroom.sdk.api.SilentRoomApi
-import com.silentroom.sdk.model.*
+import com.silentroom.sdk.model.MessagePage
+import com.silentroom.sdk.model.Room
 
 class ChatRepository(private val api: SilentRoomApi) {
 
