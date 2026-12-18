@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  publish:
+    # macOS because the iOS targets can only be built on a mac host.
+    runs-on: macos-latest
+    permissions:
+      contents: write # to create the GitHub release
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # macOS ARM runners don't ship the Android SDK.
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Version from tag
+        # v1.2.0 -> 1.2.0. A published release version cannot be overwritten;
+        # a bad release means bumping the number.
+        run: echo "SDK_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: Build, test and publish to GitHub Packages
+        run: ./gradlew -PsdkVersion="$SDK_VERSION" build publishAllPublicationsToGitHubPackagesRepository
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create GitHub release
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

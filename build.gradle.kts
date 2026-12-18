@@ -2,13 +2,17 @@ plugins {
     kotlin("multiplatform") version "2.0.21"
     kotlin("plugin.serialization") version "2.0.21"
     id("com.android.library") version "8.2.0"
+    id("maven-publish")
 }
 
 group = "com.silentroom"
-version = "0.1.0"
+// Defaults to a -SNAPSHOT version (see gradle.properties); the release workflow
+// overrides it with -PsdkVersion=<x.y.z> derived from the git tag.
+version = providers.gradleProperty("sdkVersion").get()
 
 kotlin {
     androidTarget {
+        publishLibraryVariants("release")
         compilations.all {
             kotlinOptions {
                 jvmTarget = "17"
@@ -66,6 +70,23 @@ kotlin {
         val jsMain by getting {
             dependencies {
                 implementation("io.ktor:ktor-client-js:3.0.3")
+            }
+        }
+    }
+}
+
+publishing {
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/oleh-liskovych/the-silent-room-sdk")
+            credentials {
+                // In Actions these come from the built-in token; locally from
+                // ~/.gradle/gradle.properties (gpr.user / gpr.key).
+                username = System.getenv("GITHUB_ACTOR")
+                    ?: providers.gradleProperty("gpr.user").orNull
+                password = System.getenv("GITHUB_TOKEN")
+                    ?: providers.gradleProperty("gpr.key").orNull
             }
         }
     }
