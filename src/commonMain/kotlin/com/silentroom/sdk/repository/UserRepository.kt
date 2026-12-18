@@ -1,7 +1,11 @@
 package com.silentroom.sdk.repository
 
 import com.silentroom.sdk.api.SilentRoomApi
-import com.silentroom.sdk.model.*
+import com.silentroom.sdk.model.CreateUserRequest
+import com.silentroom.sdk.model.LoginRequest
+import com.silentroom.sdk.model.TokenResponse
+import com.silentroom.sdk.model.UpdateUserRequest
+import com.silentroom.sdk.model.User
 
 class UserRepository(private val api: SilentRoomApi) {
 

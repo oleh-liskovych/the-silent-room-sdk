@@ -2,7 +2,14 @@ plugins {
     kotlin("multiplatform") version "2.0.21"
     kotlin("plugin.serialization") version "2.0.21"
     id("com.android.library") version "8.2.0"
+    id("io.gitlab.arturbosch.detekt") version "1.23.8"
     id("maven-publish")
+}
+
+detekt {
+    buildUponDefaultConfig = true
+    // The plain `detekt` task doesn't know KMP source-set layout; point it at all of src/.
+    source.setFrom(files("src"))
 }
 
 group = "com.silentroom"

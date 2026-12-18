@@ -2,8 +2,23 @@ name: PR
 
 on:
   pull_request:
+    # edited: re-run the title check when the PR title changes
+    types: [opened, edited, reopened, synchronize]
 
 jobs:
+  pr-title:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR title format
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "PR title: $TITLE"
+          if ! printf '%s' "$TITLE" | grep -qE '^(setup|feat|fix|chore|refactor)\([A-Z]+-[0-9]+\): [a-z0-9 ]+$'; then
+            echo "::error::PR title must look like 'type(TASK-123): lowercase description' where type is setup|feat|fix|chore|refactor, e.g. 'setup(SR-11): basic ci setup'"
+            exit 1
+          fi
+
   build:
     # Linux on purpose: it's ~10x cheaper than macOS. The Kotlin plugin skips the
     # iOS targets on a non-mac host, so this builds and tests Android + JS + common.
@@ -17,6 +32,12 @@ jobs:
           java-version: '17'
 
       - uses: gradle/actions/setup-gradle@v4
+
+      - name: Detekt (Kotlin static analysis)
+        run: ./gradlew detekt
+
+      - name: Android Lint
+        run: ./gradlew lint
 
       - name: Build and test
         run: ./gradlew build
