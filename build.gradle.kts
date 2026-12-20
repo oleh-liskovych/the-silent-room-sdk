@@ -3,7 +3,23 @@ plugins {
     kotlin("plugin.serialization") version "2.0.21"
     id("com.android.library") version "8.2.0"
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
+    id("org.sonarqube") version "6.0.1.5171"
     id("maven-publish")
+}
+
+sonar {
+    properties {
+        property("sonar.projectKey", "oleh-liskovych_the-silent-room-sdk")
+        property("sonar.organization", "oleh-liskovych")
+        property("sonar.host.url", "https://sonarcloud.io")
+        property("sonar.sources", "src")
+        property("sonar.exclusions", "**/build/**")
+        // Feed Detekt's findings into the Sonar dashboard alongside Sonar's own rules.
+        property(
+            "sonar.kotlin.detekt.reportPaths",
+            "build/reports/detekt/detekt.xml"
+        )
+    }
 }
 
 detekt {
