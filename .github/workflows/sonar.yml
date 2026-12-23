@@ -27,6 +27,9 @@ jobs:
         # own gate in the PR workflow.
         run: ./gradlew detekt --continue || true
 
+      - name: Test coverage report for Sonar
+        run: ./gradlew koverXmlReportRelease
+
       - name: Sonar analysis
         run: ./gradlew sonar
         env:

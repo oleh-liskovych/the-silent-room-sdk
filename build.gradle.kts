@@ -3,6 +3,7 @@ plugins {
     kotlin("plugin.serialization") version "2.0.21"
     id("com.android.library") version "8.2.0"
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
+    id("org.jetbrains.kotlinx.kover") version "0.9.1"
     id("org.sonarqube") version "6.0.1.5171"
     id("maven-publish")
 }
@@ -19,6 +20,23 @@ sonar {
             "sonar.kotlin.detekt.reportPaths",
             "build/reports/detekt/detekt.xml"
         )
+        // Kover emits JaCoCo-compatible XML; coverage is measured by the android
+        // release unit-test run (common + android code).
+        property(
+            "sonar.coverage.jacoco.xmlReportPaths",
+            "build/reports/kover/reportRelease.xml"
+        )
+    }
+}
+
+kover {
+    reports {
+        verify {
+            rule("Minimum line coverage") {
+                // Checked in CI via koverVerifyRelease (android release unit tests).
+                minBound(80)
+            }
+        }
     }
 }
 
@@ -68,6 +86,14 @@ kotlin {
                 implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
                 implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
                 implementation("io.insert-koin:koin-core:4.0.0")
+            }
+        }
+
+        val commonTest by getting {
+            dependencies {
+                implementation(kotlin("test"))
+                implementation("io.ktor:ktor-client-mock:3.0.3")
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
             }
         }
 

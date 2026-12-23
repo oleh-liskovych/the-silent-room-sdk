@@ -41,3 +41,6 @@ jobs:
 
       - name: Build and test
         run: ./gradlew build
+
+      - name: Coverage threshold
+        run: ./gradlew koverVerifyRelease
