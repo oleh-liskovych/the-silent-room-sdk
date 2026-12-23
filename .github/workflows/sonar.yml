@@ -1,0 +1,33 @@
+name: Sonar
+
+on:
+  pull_request:
+    branches: [dev]
+  push:
+    branches: [dev]
+
+jobs:
+  sonar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history: Sonar uses blame to decide what counts as "new code".
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Detekt report for Sonar
+        # Produce the XML report Sonar ingests; don't fail here, Detekt has its
+        # own gate in the PR workflow.
+        run: ./gradlew detekt --continue || true
+
+      - name: Sonar analysis
+        run: ./gradlew sonar
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
