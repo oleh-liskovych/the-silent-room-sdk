@@ -13,7 +13,9 @@ sonar {
         property("sonar.projectKey", "oleh-liskovych_the-silent-room-sdk")
         property("sonar.organization", "oleh-liskovych")
         property("sonar.host.url", "https://sonarcloud.io")
-        property("sonar.sources", "src")
+        // Main and test sources must be disjoint sets, or Sonar refuses to index.
+        property("sonar.sources", "src/commonMain,src/androidMain,src/iosMain,src/jsMain")
+        property("sonar.tests", "src/commonTest")
         property("sonar.exclusions", "**/build/**")
         // Feed Detekt's findings into the Sonar dashboard alongside Sonar's own rules.
         property(
