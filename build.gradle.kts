@@ -3,6 +3,7 @@ plugins {
     kotlin("plugin.serialization") version "2.0.21"
     id("com.android.library") version "8.2.0"
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
+    id("org.jetbrains.kotlinx.kover") version "0.9.1"
     id("org.sonarqube") version "6.0.1.5171"
     id("maven-publish")
 }
@@ -12,13 +13,34 @@ sonar {
         property("sonar.projectKey", "oleh-liskovych_the-silent-room-sdk")
         property("sonar.organization", "oleh-liskovych")
         property("sonar.host.url", "https://sonarcloud.io")
-        property("sonar.sources", "src")
+        // Main and test sources must be disjoint sets, or Sonar refuses to index.
+        property("sonar.sources", "src/commonMain,src/androidMain,src/iosMain,src/jsMain")
+        property("sonar.tests", "src/commonTest")
         property("sonar.exclusions", "**/build/**")
         // Feed Detekt's findings into the Sonar dashboard alongside Sonar's own rules.
         property(
             "sonar.kotlin.detekt.reportPaths",
             "build/reports/detekt/detekt.xml"
         )
+        // Kover emits JaCoCo-compatible XML; coverage is measured by the android
+        // release unit-test run (common + android code).
+        property(
+            "sonar.coverage.jacoco.xmlReportPaths",
+            "build/reports/kover/reportRelease.xml"
+        )
+    }
+}
+
+kover {
+    reports {
+        verify {
+            // Don't fail `build`/`check`: the dedicated CI `coverage` job is the
+            // single enforcement point. Locally this prints a warning instead.
+            warningInsteadOfFailure = true
+            rule("Minimum line coverage") {
+                minBound(providers.gradleProperty("coverageMinLine").get().toInt())
+            }
+        }
     }
 }
 
@@ -68,6 +90,14 @@ kotlin {
                 implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
                 implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
                 implementation("io.insert-koin:koin-core:4.0.0")
+            }
+        }
+
+        val commonTest by getting {
+            dependencies {
+                implementation(kotlin("test"))
+                implementation("io.ktor:ktor-client-mock:3.0.3")
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
             }
         }
 
