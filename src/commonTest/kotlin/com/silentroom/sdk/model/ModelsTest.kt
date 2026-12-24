@@ -13,9 +13,9 @@ class ModelsTest {
     fun userSurvivesSerializationRoundTrip() {
         val user = User(
             id = "u1",
-            username = "oleh",
-            displayName = "Oleh",
-            email = "oleh@example.com",
+            username = "john",
+            displayName = "John",
+            email = "john@example.com",
             profilePictureUrl = null,
             createdAt = "2026-12-20T10:00:00Z"
         )
@@ -44,8 +44,8 @@ class ModelsTest {
               "id": "m1",
               "roomId": "r1",
               "senderId": "u1",
-              "senderUsername": "oleh",
-              "senderDisplayName": "Oleh",
+              "senderUsername": "john",
+              "senderDisplayName": "John",
               "content": "hi",
               "status": "SENT",
               "createdAt": "2026-12-20T10:00:00Z",
