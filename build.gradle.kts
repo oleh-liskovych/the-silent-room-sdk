@@ -36,7 +36,7 @@ kover {
         verify {
             rule("Minimum line coverage") {
                 // Checked in CI via koverVerifyRelease (android release unit tests).
-                minBound(80)
+                minBound(providers.gradleProperty("coverageMinLine").get().toInt())
             }
         }
     }
