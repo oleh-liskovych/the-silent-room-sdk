@@ -34,8 +34,10 @@ sonar {
 kover {
     reports {
         verify {
+            // Don't fail `build`/`check`: the dedicated CI `coverage` job is the
+            // single enforcement point. Locally this prints a warning instead.
+            warningInsteadOfFailure = true
             rule("Minimum line coverage") {
-                // Checked in CI via koverVerifyRelease (android release unit tests).
                 minBound(providers.gradleProperty("coverageMinLine").get().toInt())
             }
         }
