@@ -39,7 +39,7 @@ class SilentRoomApiTest {
             )
         }
 
-        val token = api.signIn(LoginRequest(email = "oleh@example.com", password = "secret"))
+        val token = api.signIn(LoginRequest(email = "john@example.com", password = "secret"))
 
         assertEquals("abc", token.accessToken)
         assertEquals(3600, token.expiresIn)
@@ -51,8 +51,8 @@ class SilentRoomApiTest {
             assertEquals("Bearer token-123", request.headers[HttpHeaders.Authorization])
             respond(
                 content = """
-                    {"id":"u1","username":"oleh","displayName":"Oleh",
-                     "email":"oleh@example.com","createdAt":"2026-12-20T10:00:00Z"}
+                    {"id":"u1","username":"john","displayName":"John",
+                     "email":"john@example.com","createdAt":"2026-12-20T10:00:00Z"}
                 """.trimIndent(),
                 headers = headersOf(HttpHeaders.ContentType, "application/json")
             )
@@ -61,7 +61,7 @@ class SilentRoomApiTest {
 
         val me = api.getMe()
 
-        assertEquals("oleh", me.username)
+        assertEquals("john", me.username)
     }
 
     @Test
